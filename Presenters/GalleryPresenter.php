@@ -65,6 +65,11 @@ class GalleryPresenter
             return '';
         }
 
+        // templates iterate $gallery->files: for a folder gallery, that is the folder's images
+        if ($gallery->usesFolder()) {
+            $gallery->setRelation('files', $gallery->pictures());
+        }
+
         $view = $this->viewFactory->make($this->findTemplate($template))
             ->with([
                 'gallery' => $gallery
@@ -79,7 +84,7 @@ class GalleryPresenter
      */
     private function findTemplate($template)
     {
-        if ($this->viewFactory->exists($template)) {
+        if ($template && $this->viewFactory->exists($template)) {
             return $template;
         } elseif ($this->viewFactory->exists(self::TEMPLATE_DEFAULT)) {
             return self::TEMPLATE_DEFAULT;

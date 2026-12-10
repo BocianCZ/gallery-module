@@ -3,6 +3,7 @@
 namespace Modules\Gallery\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CreateGalleryRequest extends FormRequest
 {
@@ -11,6 +12,8 @@ class CreateGalleryRequest extends FormRequest
         return [
             'name' => 'required',
             'system_name' => 'required',
+            'folder_id' => ['nullable', 'integer', Rule::exists('media__files', 'id')->where('is_folder', 1)],
+            'include_subfolders' => 'boolean',
         ];
     }
 
