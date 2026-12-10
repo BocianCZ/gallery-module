@@ -22,6 +22,16 @@ You can use Gallery module administration to create galleries using photos uploa
 will generate a short code snippet that you can copy and paste either into the blade template, or into any page or
 article (created for example using Page or Blog module).
 
+#### Folder galleries
+Instead of picking photos one by one, a gallery can take all images from a Media module folder: choose the folder
+in the gallery's "Folder" select (optionally including its subfolders). The folder is read each time the gallery
+renders, so photos uploaded to or deleted from it show up without editing the gallery. Images are sorted naturally by path
+(`img-2` before `img-10`), i.e. by file name (and by subfolder when subfolders are included). Hand-picked photos are kept but not shown while
+a folder is set; clear the folder to use them again.
+
+Templates do not need to change: `$gallery->files` holds the folder's images for a folder gallery.
+`$gallery->pictures()` returns the same outside the shortcode rendering.
+
 #### Register Middleware
 In order for the code snippet to be transformed into gallery HTML code, you need to register `RenderGallery` middleware
 to the routes you want gallery module to kick in.

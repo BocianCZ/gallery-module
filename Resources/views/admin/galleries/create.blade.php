@@ -20,13 +20,13 @@
                     <div class="box-body">
                         {!! Form::normalInput('name', trans('gallery::galleries.name'), $errors, null, ['data-slug' => 'source']) !!}
                         {!! Form::normalInput('system_name', trans('gallery::galleries.system name'), $errors, null, ['data-slug' => 'target']) !!}
-                        @mediaMultiple('gallery')
+                        @include('gallery::admin.galleries.partials.pictures')
                     </div>
 
 
                     <div class="box-footer">
                         <button type="submit" class="btn btn-primary btn-flat">{{ trans('core::core.button.create') }}</button>
-                        <a class="btn btn-danger pull-right btn-flat" href="{{ route('admin.tag.tag.index')}}"><i class="fa fa-times"></i> {{ trans('core::core.button.cancel') }}</a>
+                        <a class="btn btn-danger pull-right btn-flat" href="{{ route('admin.gallery.galleries.index')}}"><i class="fa fa-times"></i> {{ trans('core::core.button.cancel') }}</a>
                     </div>
                 </div>
             </div> {{-- end nav-tabs-custom --}}
@@ -52,7 +52,7 @@
             $('.selectize').selectize();
             $(document).keypressAction({
                 actions: [
-                    { key: 'b', route: "<?= route('admin.tag.tag.index') ?>" }
+                    { key: 'b', route: "<?= route('admin.gallery.galleries.index') ?>" }
                 ]
             });
         });
